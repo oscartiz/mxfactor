@@ -1,0 +1,15 @@
+{
+  "status": "NO_GO",
+  "checks": {
+    "Evaluation available": true,
+    "At least 52 rebalances": true,
+    "Net profit": false,
+    "Positive excluding top stock": false,
+    "Positive lower resampled bound": false,
+    "Profit under execution stress": false,
+    "No halt or missing fills": false,
+    "Realized beta below 0.10 in magnitude": true
+  },
+  "live_routing": false,
+  "locates_confirmed": false
+}

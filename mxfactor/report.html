@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MXFactor — Portfolio research</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#102e39;--muted:#516773;--line:#d5dfdf;--sea:#006f63;--red:#ac412a;--paper:#fff;--back:#f2f5f3;--blue:#486793}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--back);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1370px;margin:auto;padding:0 3.2% 42px}
+header,.flex,nav,.line,.risk{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line)}header b{color:var(--sea)}
+.eyebrow,header,.label{font:600 11px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em}
+.logo{display:inline-block;width:21px;height:13px;transform:skew(-22deg);background:linear-gradient(90deg,var(--sea) 20%,transparent 20% 40%,var(--ink) 40% 60%,transparent 60% 80%,var(--sea) 80%);vertical-align:middle;margin:0 10px 3px 3px}
+.intro{margin:26px 0 22px}h1{font:normal clamp(34px,4.4vw,58px)/1.1 Georgia,serif;letter-spacing:-.046em;margin:0 0 7px}
+p{margin:6px 0 12px;color:var(--muted)}.intro p{margin:0}h2{font-size:18px;line-height:1.3;letter-spacing:-.03em;margin:0}
+.pill{color:#943e28;background:#fbece3;border:1px solid #eac5b3;border-radius:20px;padding:6px 13px;font:700 12px ui-monospace,monospace;white-space:nowrap}
+button{font:inherit;border:1px solid var(--line);border-radius:10px;background:white;color:inherit;cursor:pointer;text-align:left;padding:12px 17px}
+button:hover{border-color:var(--sea)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #318cdd}
+nav{flex-wrap:nowrap}nav button{flex:1;min-width:0}nav b{font-size:clamp(19px,2.3vw,30px);line-height:1.3;display:block;letter-spacing:-.035em}
+nav button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}small,.small{font-size:13px;color:var(--muted)}
+nav button[aria-pressed=true] small{color:#c7dfdf}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:16px}.equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+article,section,details{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-top:16px}
+.metrics{display:flex;gap:20px;flex-wrap:wrap;margin:12px 0 5px;font-size:13px}
+svg{width:100%;display:block;margin-top:12px;overflow:visible}svg text{font:12px -apple-system,Arial,sans-serif;fill:var(--muted)}
+input[type=range]{accent-color:var(--sea);width:100%;margin:8px 0}
+label{font-size:13px}input[type=checkbox]{accent-color:var(--sea);vertical-align:middle}
+.line{padding:8px 0;border-bottom:1px solid #e6ecea;gap:4px;font-size:14px}.line:last-child{font-size:16px;border:none}
+.neg{color:var(--red)}.pos{color:var(--sea)}.note{border-radius:6px;background:#eef4f1;color:#1c4946;font-size:13px;padding:11px 13px;margin:10px 0 0}
+.scroll{overflow:auto;max-height:440px;margin-top:10px}table{width:100%;font-size:13px;text-align:right;white-space:nowrap;border-spacing:0}th,td{border-bottom:1px solid #e6ecea;padding:8px 10px}td:first-child,th:first-child{text-align:left;padding-left:6px}
+th{background:#f5f8f7;color:var(--muted);position:sticky;top:0}tr:first-child td{font-weight:600}tr:hover{background:#f1f7f6}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:20px 0}#controls b{float:right}
+#reset{font-size:12px;padding:4px 11px;border-radius:5px}
+.test{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;margin-top:14px}.test b{margin-right:8px;font:600 11px ui-monospace,monospace}
+summary{font-weight:600;cursor:pointer}footer{font-size:13px;color:var(--muted);margin-top:16px;line-height:2.2}a{color:var(--sea);margin-right:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:0}nav{gap:6px}nav button{padding:10px}.label{font-size:10px}nav small{font-size:11px}.test{grid-template-columns:1fr}}
+@media(max-width:620px){nav{display:grid;grid-template-columns:1fr}nav button{display:grid;grid-template-columns:1fr auto;align-items:center}nav small{grid-column:1/-1}article,section,details{padding:15px}header{font-size:10px}.metrics{gap:8px 12px}h2{font-size:17px}svg text{font-size:15px}.intro{margin:18px 0}#controls{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><b><i class="logo"></i>MXFactor &nbsp; / &nbsp; Bolsa de Valores</b><span id="stamp"></span></header>
+<div class="flex intro"><div><h1>Mexican equity reversal</h1><p id="subtitle"></p></div><div class="pill" id="verdict"></div></div>
+<nav id="periods" aria-label="Study period"></nav>
+<div class="grid"><article><div class="flex"><h2>Cumulative net P&amp;L</h2><label><input type="checkbox" id="show"> Compare without drawdown stop</label></div>
+<div class="metrics" id="metrics"></div>
+<svg role="img" aria-label="Cumulative liquidation profit by session" id="chart" viewBox="0 0 680 232"></svg>
+<input type="range" aria-label="Inspect a session" min="0" id="pointer"><output class="small" id="inspect"></output>
+<p class="note" id="risk"></p></article>
+<article><h2>Where the money went</h2><p class="small">MXN · including estimated exit charges</p>
+<div id="cash"></div><p class="note" id="hurdle"></p></article></div>
+<div class="grid equal"><article>
+<div class="flex"><h2>Reprice the same orders</h2><button id="reset">Reset costs</button></div>
+<p class="small">Keep quantities, dates, taxes and the historical risk stop fixed.</p>
+<div id="controls"></div><div class="line">Repriced net MXN <b id="estimate"></b></div><div class="line">Change from base <b id="change"></b></div>
+<p class="note" id="minima"></p>
+</article>
+<article><h2>Did the hedge hold?</h2><p class="small">Absolute exposure at each rounded target and invested close.</p>
+<div class="scroll" id="exposures"></div><p class="note" id="realized"></p></article></div>
+<section><h2>Portfolio replays</h2><p class="small">Each row recalculates positions, costs and risk stops. A different stop date changes the trading period. Low-cost terms are hypothetical.</p><div class="scroll" id="replays"></div></section>
+<div class="grid equal"><article><h2>Year by year</h2><div class="scroll" id="years"></div><p class="note" id="uncertainty"></p></article>
+<article><h2>Signal and trading activity</h2><div id="signal"></div><p class="small">Rank correlation compares the signal with subsequent stock returns. Order counts include separate tickets when crossing zero.</p></article></div>
+<section><h2>Stock contributions</h2><p class="small">Ranked by net P&amp;L. A stock’s contribution includes its share of all fees and stock borrowing.</p><div class="scroll" id="stocks"></div></section>
+<section><div class="flex"><h2>Latest research checks</h2><small id="through"></small></div><div class="test" id="checks"></div>
+<p class="note">Paper research only. Live routing is disabled. Public trading data cannot establish historical borrow inventory or simultaneous execution.</p></section>
+<details><summary>Portfolio method and limitations</summary>
+<p id="method"></p><p>Signals use information available at a session close. Opening prices are modeled fills. New entries need individual stock loans. The equity curve includes exit charges at each mark. A risk halt persists to that period’s end, even if the selected date is later. The alternate path removes only the drawdown stop.</p>
+<p>Each period starts flat. A fixed set of current listings introduces survivorship bias. Refreshes can revise history. These retrospective tests do not measure profits available to a particular account.</p></details>
+<footer id="docs">Audit files &nbsp; </footer>
+</main><script>
+const data=__PAYLOAD__, $=id=>document.getElementById(id), config=data.settings, rule=config.rule;
+const fmt=(n,d=2)=>n==null?'—':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');
+const pct=n=>n==null?'—':fmt(n)+'%';
+const val=n=>'<span class="'+(n<0?'neg':n>0?'pos':'')+'">'+fmt(n)+'</span>';
+function table(id,cols,rows){
+ $(id).innerHTML='<table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function lines(id,rows){$(id).innerHTML=rows.map(([x,v])=>'<div class="line">'+x+'<b>'+v+'</b></div>').join('')}
+let current=data.summary.at(-1);
+$('stamp').textContent='MXN · '+config.cutoff+' · v'+config.version;
+$('subtitle').textContent=Object.keys(config.groups).length+' stocks · '+new Set(Object.values(config.groups)).size+' sector groups · MXN '+fmt(rule.capital,0)+' per period';
+$('verdict').textContent=data.gate.status.replaceAll('_',' ')+' / PAPER ONLY';
+$('through').textContent='Through '+config.cutoff;
+$('checks').innerHTML=Object.entries(data.gate.checks).map(([k,b])=>'<div><b class="'+(b?'pos':'neg')+'">'+(b?'PASS':'FAIL')+'</b>'+k+'</div>').join('');
+$('method').textContent='Each stock’s '+rule.horizon+'-session reversal score uses a market regression fitted to prior observations. Every '+rule.frequency+' sessions, the portfolio targets zero net peso, sector and IPC beta exposure'+(rule.styles?', with additional controls for momentum, residual volatility and trading liquidity.':'.')+' The gross ceiling is '+pct(rule.gross*100)+' and the drawdown stop is '+pct(rule.max_dd*100)+'.';
+for(const file of ['summary.csv','daily.csv','fills.csv','decisions.csv','signals.csv','holdings.csv','scenarios.csv','repricing.csv','shadow.csv','quality.csv','settings.json','paper.json','sources.json']){
+ const a=document.createElement('a');a.href=file;a.textContent=file;$('docs').append(a)
+}
+const fields=[['commission_bp','Commission · bp',30,.5],['minimum','Order minimum · MXN',150,1],['impact_bp','Spread + slippage · bp',40,.5],['borrow_pct','Annual borrow · %',30,.5]];
+for(const [id,title,top,step] of fields){
+ const wrap=document.createElement('div');
+ wrap.innerHTML='<label for="'+id+'">'+title+'</label><b id="'+id+'v"></b><input type="range" min="0" id="'+id+'" max="'+Math.max(top,config.cost[id])+'" step="any">';
+ $('controls').append(wrap);$(id).oninput=price
+}
+function reset(){for(const [id] of fields)$(id).value=config.cost[id];price()}
+function price(){
+ const c={};for(const [id] of fields){c[id]=+$(id).value;$(id+'v').textContent=fmt(c[id])}
+ let total=0,min=0;
+ for(const t of data.notional[current.phase]){
+  const slip=Math.abs(t)*c.impact_bp/10000, fee=Math.abs(t+slip)*c.commission_bp/10000;
+  total+=slip+Math.max(c.minimum,fee)*(1+config.cost.vat_pct/100); if(c.minimum>0&&fee<=c.minimum)min++
+ }
+ total+=data.borrow_base[current.phase]*c.borrow_pct;
+ const net=current.gross_mxn-total;
+ $('estimate').innerHTML=val(net);$('change').innerHTML=val(Math.abs(net-current.net_mxn)<.001?0:net-current.net_mxn);
+ $('minima').textContent=fmt(min,0)+' of '+fmt(data.notional[current.phase].length,0)+' orders, including any exit reserve, incur the minimum at these rates.';
+}
+$('reset').onclick=reset;
+function plot(){
+ const points=data.daily.filter(p=>p[0]===current.phase),shadow=data.shadow.filter(p=>p[0]===current.phase);
+ $('show').disabled=!shadow.length;
+ const alt=$('show').checked&&shadow.length===points.length;
+ const vals=[0,...points.map(p=>p[2]),...(alt?shadow.map(p=>p[2]):[])],max=Math.max(...vals),min=Math.min(...vals),pad=(max-min)*.06||1;
+ const x=i=>89+556*i/Math.max(1,points.length-1),y=v=>10+184*(max+pad-v)/(max-min+2*pad);
+ let s='';
+ for(let j=0;j<5;j++){
+ const k=Math.round((points.length-1)*j/4),v=min-pad+(max-min+2*pad)*j/4;
+ s+='<path d="M89 '+y(v)+'H645" stroke="#dce5e4"/><text x="80" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,0)+'</text>';
+ if(j===0||points.length>20)s+='<text x="'+x(k)+'" y="220" text-anchor="middle">'+points[k][1].slice(0,7)+'</text>'
+ }
+ const poly=a=>a.map((p,i)=>x(i)+','+y(p[2])).join(' ');
+ s+='<path d="M89 '+y(0)+'H645" stroke="#809697" stroke-dasharray="3 4"/>';
+ if(alt)s+='<polyline fill="none" stroke="#486793" stroke-width="2" stroke-dasharray="5 3" points="'+poly(shadow)+'"/>';
+ const color=current.net_mxn<0?'#ac412a':'#006f63';
+ s+='<polyline fill="none" stroke="'+color+'" stroke-width="2.3" points="'+poly(points)+'"/>';
+ const h=points.findIndex(p=>p[1]===current.halt);
+ if(h>=0)s+='<path stroke="#ac412a" opacity=".6" stroke-dasharray="4 3" d="M'+x(h)+' 10V195"/><circle cx="'+x(h)+'" cy="'+y(points[h][2])+'" r="4" fill="#ac412a"/>';
+ $('chart').innerHTML=s+'<path id="marker" stroke="#728b89" stroke-dasharray="2 3"/><circle r="4" id="point" fill="'+color+'"/>';
+ const slider=$('pointer');slider.max=points.length-1;slider.value=slider.max;
+ slider.oninput=()=>{const i=+slider.value,p=points[i];
+ $('marker').setAttribute('d','M'+x(i)+' 10V195');$('point').setAttribute('cx',x(i));$('point').setAttribute('cy',y(p[2]));
+ $('inspect').textContent=p[1]+' · Net '+fmt(p[2])+' · '+p[3]+' names · Gross '+pct(100*p[4])+(alt?' · Dashed, no drawdown stop '+fmt(shadow[i][2]):'')};
+ slider.oninput();
+}
+$('show').onchange=plot;
+function render(s){
+ current=s;const match=v=>v.phase===s.phase;
+ for(const b of $('periods').children)b.setAttribute('aria-pressed',String(b.value===s.phase));
+ $('metrics').innerHTML=['Return '+pct(s.return_pct),'Drawdown '+pct(s.dd_pct),s.days_invested+' / '+s.sessions+' closes invested'].map(x=>'<span>'+x+'</span>').join('');
+ $('risk').textContent=s.halt?'Trading halted on '+s.halt+' after '+(s.guard==='drawdown'?'a drawdown breach.':'repeated missing marks.')+' Exits use the next available open.':'No halt through '+s.last+'.';
+ lines('cash',[['Price changes',val(s.price)],['Net dividends',val(s.dividend)],['Before costs',val(s.gross_mxn)],['Brokerage',val(-s.fee)],['Spread and slippage',val(-s.impact)],['Borrow',val(-s.borrow)],['After costs',val(s.net_mxn)]]);
+ $('hurdle').textContent=s.break_even_bp==null?'No orders.':'Gross P&L per peso traded was '+fmt(s.break_even_bp)+' bp. All-in costs were '+fmt(s.actual_bp)+' bp.';
+ table('exposures',['Exposure','Target max','Mean','Peak'],[['Net peso','net'],['Largest sector','sector'],['IPC beta','beta'],['Momentum','momentum'],['Volatility','volatility'],['Liquidity','liquidity']].map(([label,k])=>[label,...['target_','mean_','max_'].map(a=>['net','sector'].includes(k)?pct(s[a+k]*100):fmt(s[a+k],4))]));
+ $('realized').textContent='Realized beta on invested or trading days was '+fmt(s.invested_beta,4)+'. Style exposures use standardized loadings fixed at each rebalance.';
+ table('replays',['Scenario','Orders','Gross MXN','Cost MXN','Net MXN','Return','Halt'],data.scenarios.filter(match).map(t=>[t.case,fmt(t.tickets,0),fmt(t.gross_mxn),fmt(t.cost_mxn),val(t.net_mxn),pct(t.return_pct),t.status==='ok'?t.halt||'—':t.status]));
+ table('years',['Year','Net MXN'],data.annual.filter(match).map(r=>[r.year,val(r.net)]));
+ $('uncertainty').textContent=s.lo==null?'Limited history.':'95% block-resampled range from MXN '+fmt(s.lo,0)+' to '+fmt(s.hi,0)+'. Includes idle days. Resampling does not simulate new risk stops.';
+ lines('signal',[['Orders',fmt(s.tickets,0)],['Rebalances',s.rebalance],['Stocks traded',s.names_traded],['Average names while invested',fmt(s.mean_names,1)],['Average gross while invested',pct(100*s.mean_active_gross)],['Mean rank correlation',fmt(s.mean_rank_ic,4)],['Annualized Sharpe',fmt(s.sharpe)]]);
+ table('stocks',['Ticker','Sector','Orders','Turnover MXN','Gross MXN','Fees','Impact','Borrow','Net MXN'],data.contributions.filter(match).sort((a,b)=>b.net-a.net).map(t=>[t.stock,t.sector,t.tickets,fmt(t.turnover,0),fmt(t.gross),fmt(t.fee),fmt(t.impact),fmt(t.borrow),val(t.net)]));
+ plot();reset()
+}
+for(const s of data.summary){
+ const b=document.createElement('button');b.value=s.phase;b.onclick=()=>render(s);
+ b.innerHTML='<span class="label">'+s.phase+' / '+s.first.slice(0,4)+'–'+s.last.slice(0,4)+'</span><b>'+fmt(s.net_mxn)+' MXN</b><small>'+fmt(s.tickets,0)+' orders · '+pct(s.return_pct)+' net</small>';
+ $('periods').append(b)
+}
+render(current);
+</script></body></html>
